@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Lamp Login</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Segoe UI, sans-serif;
+}
+body{
+  height:100vh;
+  background:#0a0a0a;
+  display:flex;
+  align-items:center;
+  justify-content:center;       /* center horizontally */
+}
+
+/* ================= LAMP (LEFT, CLOSE TO LOGIN) ================= */
+.lamp-area{
+  position:relative;            /* was fixed */
+  left:0;
+  top:0;
+  transform:none;
+  height:120px;
+  width:300px;
+  transform-origin:left center;
+  margin-right:40px;            /* distance between lamp and login */
+}
+
+/* ================= LOGIN BOX ================= */
+.login-box{
+  margin-left:0;                /* remove big offset */
+  width:380px;
+  padding:40px 30px;
+  background:#111;
+  border-radius:18px;
+  box-shadow:0 30px 80px rgba(0,0,0,0.9);
+}
+
+
+/* ================= LAMP (LEFT CENTER) ================= */
+.lamp-area{
+  position:fixed;
+  left:40px;
+  top:50%;
+  transform:translateY(-50%);
+  height:120px;
+  width:300px;
+  transform-origin:left center;
+}
+
+/* Lamp handle */
+.lamp-handle{
+  position:absolute;
+  left:0;
+  margin-left:390px;
+  top:83px;
+  width:80px;
+  height:13px;
+  background:#333;
+  border-radius:7px;
+}
+
+/* Lamp head */
+/* head (speaker‑like shape) */
+.lamp-head {
+  position: relative;
+  transform-origin: left center;
+  margin-top: 70px;
+  margin-left: 450px;
+  width: 30px;
+  height: 40px;
+
+  /* trapezoid with a rounded right edge */
+ clip-path: polygon(
+  0%   15%,   /* top-left  (short vertical)  */
+  0%   85%,   /* bottom-left               */
+  100% 100%,  /* bottom-right (wide)       */
+  100% 0%     /* top-right                 */
+);
+
+
+  background: linear-gradient(135deg, #ce9d4d 0%, #e5bb96 60%, #c3ccce 100%);
+  border-radius: 10px;   /* soft overall rounding */
+  cursor: pointer;
+}
+
+
+/* Light cone */
+.light-cone{
+  position:absolute;
+  margin-top: -43.5px;
+  margin-left: 480px;
+  width:50px;
+  height:50px;
+  background:radial-gradient(circle at left,
+    rgba(255,255,200,0.8),
+    rgba(255,255,200,0.25),
+    transparent 70%);
+  clip-path:polygon(0 30%, 100% 0, 100% 100%, 0 70%);
+  opacity:0;
+  transition:0.4s;
+  pointer-events:none;
+}
+
+/* ON STATE */
+
+
+.lamp.on .lamp-head::after{
+  background:#fff6b3;
+}
+
+.lamp.on .light-cone{
+  opacity:1;
+}
+
+/* ================= LOGIN BOX ================= */
+.login-box{
+  margin-left:0;                /* remove big offset */
+  width:380px;
+  padding:40px 30px;
+  background:#111;
+  border-radius:18px;
+  box-shadow:0 30px 80px rgba(0,0,0,0.9);
+}
+.login-box h2{
+  text-align:center;
+  color:#fff;
+  margin-bottom:30px;
+}
+
+.input-group{
+  margin-bottom:25px;
+}
+
+.input-group input{
+  width:100%;
+  padding:14px;
+  background:#1b1b1b;
+  border:none;
+  outline:none;
+  border-radius:8px;
+  color:#fff;
+  transition:0.4s;
+}
+
+.input-group.light input{
+  box-shadow:0 0 15px rgba(255,255,180,0.9);
+}
+
+button{
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:8px;
+  background:linear-gradient(135deg,#ffe066,#ffb703);
+  font-size:16px;
+  font-weight:600;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LAMP -->
+<div class="lamp-area lamp" id="lamp">
+  <div class="lamp-handle"></div>
+  <div class="lamp-head"></div>
+  <div class="light-cone"></div>
+</div>
+
+<!-- LOGIN -->
+<div class="login-box">
+  <h2>LOGIN</h2>
+
+  <div class="input-group">
+    <input type="text" placeholder="Username">
+  </div>
+
+  <div class="input-group" id="passwordGroup">
+    <input type="password" id="password" placeholder="Password">
+  </div>
+
+  <button>Sign In</button>
+</div>
+
+<script>
+const lamp = document.getElementById("lamp");
+const password = document.getElementById("password");
+const passwordGroup = document.getElementById("passwordGroup");
+
+lamp.addEventListener("click", () => {
+  lamp.classList.toggle("on");
+
+  if(lamp.classList.contains("on")){
+    password.type = "text";
+    passwordGroup.classList.add("light");
+  }else{
+    password.type = "password";
+    passwordGroup.classList.remove("light");
+  }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Lamp Login</title>
+  <link rel="stylesheet" href="lamp.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- Lamp -->
+    <div class="lamp">
+      <div class="lamp-head">
+        <div class="face">
+          <span class="eye left"></span>
+          <span class="eye right"></span>
+          <span class="mouth"></span>
+        </div>
+      </div>
+      <div class="lamp-stick"></div>
+      <div class="lamp-base"></div>
+      <div class="lamp-bulb"></div>
+       <div class="lamp-light"></div> 
+    </div>
+
+    <!-- Login card -->
+    <div class="login-card">
+      <h2>Welcome Back</h2>
+
+      <label for="username">Username</label>
+      <input id="username" type="text" placeholder="Enter your username" />
+
+      <label for="password">Password</label>
+      <input id="password" type="password" placeholder="Enter your password" />
+
+      <button class="login-btn">Login</button>
+
+      <a href="#" class="forgot">Forgot Password?</a>
+    </div>
+  </div>
+
+  <script>
+    // shake the three lights when mouse moves over the lamp-head
+    const head = document.querySelector('.lamp-head');
+    const lights = document.querySelectorAll('.lamp-light');
+
+    head.addEventListener('mousemove', () => {
+      lights.forEach((l, i) => {
+        l.classList.remove('shake-' + (i + 1));
+        // restart animation
+        void l.offsetWidth;
+        l.classList.add('shake-' + (i + 1));
+      });
+    });
+  </script>
+</body>
+</html>
